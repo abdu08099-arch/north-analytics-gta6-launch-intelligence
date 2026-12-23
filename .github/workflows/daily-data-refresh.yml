@@ -3,6 +3,11 @@ name: Daily data refresh
 on:
   schedule:
     - cron: "17 5 * * *"
+  push:
+    paths:
+      - "data/reference/google_trends/*.csv"
+      - "data/reference/event_milestones.csv"
+      - ".github/workflows/daily-data-refresh.yml"
   workflow_dispatch:
 
 permissions:
@@ -35,10 +40,18 @@ jobs:
           uv run gta6 db upgrade
           uv run gta6 db seed-sources
 
-      - name: Collect permitted automated sources
+      - name: Stage manually exported Google Trends files
+        run: |
+          mkdir -p data/inbox/google_trends
+          if [ -d data/reference/google_trends ]; then
+            cp data/reference/google_trends/*.csv data/inbox/google_trends/ 2>/dev/null || true
+          fi
+
+      - name: Collect permitted automated and file-based sources
         run: |
           uv run gta6 collect --source gdelt --scheduled
           uv run gta6 collect --source event_ledger --scheduled
+          uv run gta6 collect --source google_trends --scheduled
 
       - name: Process collected data
         run: uv run gta6 process --all
