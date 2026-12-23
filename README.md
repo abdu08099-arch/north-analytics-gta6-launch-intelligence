@@ -5,18 +5,18 @@ A data science project analyzing global GTA VI launch interest using Python, Goo
 
 ## Status
 
-**Phase 2 — First pipeline.** Three sources go from raw files to tables to JSON data products: GDELT news coverage, the curated event ledger, and manual Google Trends exports. The dashboard in `frontend/` reads the products in `data/products/`. Background: [Phase 0 report](docs/architecture/phase-0-discovery-report.md).
+**Phase 2 — Automated refresh pipeline.** A scheduled GitHub Actions workflow collects GDELT daily, loads the curated event ledger, imports committed Google Trends exports, validates the data and publishes dashboard JSON products. The dashboard in `frontend/` reads `data/products/`. See [automated refresh operations](docs/operations/automated-refresh.md) and the [Phase 0 report](docs/architecture/phase-0-discovery-report.md).
 
 | Source | Status |
 |---|---|
-| Google Trends | Importer built; waiting for the first real export ([protocol](docs/methodology/google-trends-protocol.md)) |
+| Google Trends | Manual CSV import; commit exports to `data/reference/google_trends/` ([protocol](docs/methodology/google-trends-protocol.md)) |
 | Rockstar / official events | Ledger built; 6 events entered, all still **unverified** |
-| News (GDELT) | Connector and parser built; live run to be confirmed from a personal machine |
+| News (GDELT) | Automatic daily collection via GitHub Actions |
 | YouTube | Conditional (policy review) |
 | X | Deferred (needs cost approval) |
 | Reddit | Blocked (public API closed to new apps) |
 
-Details: [source register](docs/data/source-register.md).
+Details: [source register](docs/data/source-register.md) · [automated refresh](docs/operations/automated-refresh.md).
 
 ## Key documents
 
