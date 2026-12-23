@@ -1,0 +1,91 @@
+name: Daily data refresh
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  collect-process-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository and prior published products
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install project
+        run: uv sync --locked
+
+      - name: Initialise database
+        run: |
+          uv run gta6 db upgrade
+          uv run gta6 db seed-sources
+
+      - name: Collect permitted automated sources
+        run: |
+          uv run gta6 collect --source gdelt --scheduled
+          uv run gta6 collect --source event_ledger --scheduled
+
+      - name: Process collected data
+        run: uv run gta6 process --all
+
+      - name: Publish dashboard data products
+        run: uv run gta6 publish
+
+      - name: Preserve historical daily coverage
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import date, timedelta
+          from pathlib import Path
+
+          path = Path("data/products/news_coverage_daily.json")
+          old_path = Path("published-history/news_coverage_daily.json")
+          current = json.loads(path.read_text())
+          previous = json.loads(old_path.read_text()) if old_path.exists() else None
+
+          # Keep the latest version of each UTC day. The fresh seven-day GDELT
+          # snapshot replaces overlapping days; older published days remain.
+          by_day = {}
+          if previous:
+              for row in previous.get("data", []):
+                  by_day[row["date"]] = row
+          for row in current.get("data", []):
+              by_day[row["date"]] = row
+
+          cutoff = (date.today() - timedelta(days=180)).isoformat()
+          current["data"] = [by_day[k] for k in sorted(by_day) if k >= cutoff]
+          current["history_note"] = (
+              "Daily history is retained from successful scheduled runs. "
+              "Overlapping GDELT days are replaced by the newest snapshot."
+          )
+          path.write_text(json.dumps(current, indent=2, ensure_ascii=False) + "\\n")
+          PY
+
+      - name: Persist derived dashboard products only
+        run: |
+          mkdir -p published-history
+          cp data/products/news_coverage_daily.json published-history/news_coverage_daily.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/products/*.json published-history/news_coverage_daily.json
+          if git diff --cached --quiet; then
+            echo "No published data changes."
+          else
+            git commit -m "data: refresh GTA VI public signals"
+            git push
+          fi
