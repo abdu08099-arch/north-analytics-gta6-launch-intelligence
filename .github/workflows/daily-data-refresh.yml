@@ -121,7 +121,7 @@ jobs:
           cp data/products/news_coverage_daily.json published-history/news_coverage_daily.json\n          cp data/products/search_interest.json published-history/search_interest.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/products/*.json published-history/news_coverage_daily.json
+          git add -f data/products/*.json published-history/news_coverage_daily.json published-history/search_interest.json
           if git diff --cached --quiet; then
             echo "No published data changes."
           else
