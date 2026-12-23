@@ -86,7 +86,7 @@ jobs:
               "Daily history is retained from successful scheduled runs. "
               "Overlapping GDELT days are replaced by the newest snapshot."
           )
-          path.write_text(json.dumps(current, indent=2, ensure_ascii=False) + "\\n")
+          path.write_text(json.dumps(current, indent=2, ensure_ascii=False) + chr(10))
           PY
 
       - name: Preserve manual Google Trends snapshots
@@ -112,13 +112,14 @@ jobs:
               "Manual Google Trends exports remain separate snapshots. "
               "Values from different exports are not directly comparable."
           )
-          path.write_text(json.dumps(current, indent=2, ensure_ascii=False) + "\\n")
+          path.write_text(json.dumps(current, indent=2, ensure_ascii=False) + chr(10))
           PY
 
       - name: Persist derived dashboard products only
         run: |
           mkdir -p published-history
-          cp data/products/news_coverage_daily.json published-history/news_coverage_daily.json\n          cp data/products/search_interest.json published-history/search_interest.json
+          cp data/products/news_coverage_daily.json published-history/news_coverage_daily.json
+          cp data/products/search_interest.json published-history/search_interest.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f data/products/*.json published-history/news_coverage_daily.json published-history/search_interest.json
