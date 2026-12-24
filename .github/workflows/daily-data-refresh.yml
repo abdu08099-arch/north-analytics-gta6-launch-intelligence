@@ -139,6 +139,7 @@ jobs:
           else
             git commit -m "data: refresh GTA VI public signals"
             git push
+          fi
 
       - name: Set up Node for dashboard build
         uses: actions/setup-node@v4
