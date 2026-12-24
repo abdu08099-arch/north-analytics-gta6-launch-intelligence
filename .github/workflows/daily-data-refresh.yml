@@ -47,11 +47,17 @@ jobs:
             cp data/reference/google_trends/*.csv data/inbox/google_trends/ 2>/dev/null || true
           fi
 
-      - name: Collect permitted automated and file-based sources
-        run: |
-          uv run gta6 collect --source gdelt --scheduled
-          uv run gta6 collect --source event_ledger --scheduled
-          uv run gta6 collect --source google_trends --scheduled
+      - name: Collect GDELT news coverage (rate limits do not block other sources)
+        continue-on-error: true
+        run: uv run gta6 collect --source gdelt --scheduled
+
+      - name: Collect curated event ledger
+        continue-on-error: true
+        run: uv run gta6 collect --source event_ledger --scheduled
+
+      - name: Import manual Google Trends exports
+        continue-on-error: true
+        run: uv run gta6 collect --source google_trends --scheduled
 
       - name: Process collected data
         run: uv run gta6 process --all
