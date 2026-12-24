@@ -1,0 +1,109 @@
+{
+  "product": "events",
+  "kind": "observed",
+  "description": "Curated GTA VI milestones. Unverified events come from secondary sources.",
+  "generated_at": "2026-12-24T00:12:33.850763+00:00",
+  "code_version": "0.1.0",
+  "source": "data/reference/event_milestones.csv",
+  "data": [
+    {
+      "event_id": "2025-05-02-delay-to-may-2026",
+      "event_name": "Release date set to 26 May 2026",
+      "event_type": "delay",
+      "event_date": "2025-05-02",
+      "published_at": null,
+      "source_url": "https://www.rockstargames.com/newswire/article/258aa538o412ok/grand-theft-auto-vi-is-now-coming-may-26-2026",
+      "source_kind": "official",
+      "summary": "Rockstar announced 26 May 2026 as the planned release date.",
+      "verification_status": "verified"
+    },
+    {
+      "event_id": "2025-11-06-delay-to-nov-2026",
+      "event_name": "Release date moved to 19 November 2026",
+      "event_type": "delay",
+      "event_date": "2025-11-06",
+      "published_at": null,
+      "source_url": "https://www.rockstargames.com/newswire/article/ak3ak31a49a221/grand-theft-auto-vi-is-now-set-to-launch-november-19-2026",
+      "source_kind": "official",
+      "summary": "Rockstar announced the new release date of 19 November 2026.",
+      "verification_status": "verified"
+    },
+    {
+      "event_id": "2026-06-25-preorders-open",
+      "event_name": "Pre-orders open",
+      "event_type": "preorder",
+      "event_date": "2026-06-25",
+      "published_at": null,
+      "source_url": "https://www.take2games.com/ir/news/rockstar-games-announces-pre-orders-grand-theft-auto-vi",
+      "source_kind": "official",
+      "summary": "Take-Two announced pre-orders beginning 25 June 2026.",
+      "verification_status": "verified"
+    },
+    {
+      "event_id": "2026-10-15-launch-trailer",
+      "event_name": "Launch trailer released",
+      "event_type": "trailer",
+      "event_date": "2026-10-15",
+      "published_at": null,
+      "source_url": "https://www.rockstargames.com/newswire/article/517572321a549a/watch-the-grand-theft-auto-vi-launch-trailer",
+      "source_kind": "official",
+      "summary": "Rockstar published the GTA VI launch trailer.",
+      "verification_status": "verified"
+    },
+    {
+      "event_id": "2026-11-10-preload-starts",
+      "event_name": "Digital pre-load begins",
+      "event_type": "preload",
+      "event_date": "2026-11-10",
+      "published_at": null,
+      "source_url": "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now",
+      "source_kind": "official",
+      "summary": "Rockstar confirmed digital pre-loading was available for pre-orders.",
+      "verification_status": "verified"
+    },
+    {
+      "event_id": "2026-11-19-release",
+      "event_name": "GTA VI released worldwide on PS5 and Xbox Series X|S",
+      "event_type": "release",
+      "event_date": "2026-11-19",
+      "published_at": null,
+      "source_url": "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available",
+      "source_kind": "official",
+      "summary": "Rockstar announced GTA VI was available worldwide on PlayStation 5 and Xbox Series X|S.",
+      "verification_status": "verified"
+    },
+    {
+      "event_id": "2026-11-20-album-release",
+      "event_name": "Grand Theft Auto VI: The Album released",
+      "event_type": "announcement",
+      "event_date": "2026-11-20",
+      "published_at": null,
+      "source_url": "https://www.rockstargames.com/newswire/article/k4a8955a93o747/grand-theft-auto-vi-the-album-now-available",
+      "source_kind": "official",
+      "summary": "Rockstar announced the official soundtrack album was available.",
+      "verification_status": "verified"
+    },
+    {
+      "event_id": "2026-11-23-album-deluxe",
+      "event_name": "Grand Theft Auto VI: The Album Deluxe Edition released",
+      "event_type": "announcement",
+      "event_date": "2026-11-23",
+      "published_at": null,
+      "source_url": "https://www.rockstargames.com/newswire/article/178ok8411a55o5/grand-theft-auto-vi-the-album-deluxe-edition",
+      "source_kind": "official",
+      "summary": "Rockstar announced the Deluxe Edition with 23 additional tracks.",
+      "verification_status": "verified"
+    },
+    {
+      "event_id": "2026-12-11-original-score",
+      "event_name": "Grand Theft Auto VI: Original Score by Justice released",
+      "event_type": "announcement",
+      "event_date": "2026-12-11",
+      "published_at": null,
+      "source_url": "https://www.rockstargames.com/newswire/article/178oa87k22o9k5/grand-theft-auto-vi-original-score-by-justice-out-now",
+      "source_kind": "official",
+      "summary": "Rockstar announced the Original Score album was available to stream and download.",
+      "verification_status": "verified"
+    }
+  ]
+}
