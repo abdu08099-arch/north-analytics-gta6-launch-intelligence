@@ -138,7 +138,28 @@ jobs:
             echo "No published data changes."
           else
             git commit -m "data: refresh GTA VI public signals"
-            git push
+
+            # A human or another automation may update main while this job runs.
+            # Rebase the generated data commit onto the latest main before pushing.
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort
+                echo "Could not rebase generated data onto the latest main; stopping safely."
+                exit 1
+              fi
+
+              if git push origin HEAD:main; then
+                echo "Published data commit successfully."
+                exit 0
+              fi
+
+              echo "Push attempt $attempt failed; refreshing main and retrying."
+              sleep $((attempt * 5))
+            done
+
+            echo "Could not publish data after 3 attempts."
+            exit 1
           fi
 
       - name: Set up Node for dashboard build
