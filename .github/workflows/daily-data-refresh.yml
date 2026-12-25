@@ -8,6 +8,7 @@ on:
       - "data/reference/google_trends/*.csv"
       - "data/reference/event_milestones.csv"
       - ".github/workflows/daily-data-refresh.yml"
+      - "frontend/**"
   workflow_dispatch:
 
 permissions:
