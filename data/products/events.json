@@ -2,7 +2,7 @@
   "product": "events",
   "kind": "observed",
   "description": "Curated GTA VI milestones. Unverified events come from secondary sources.",
-  "generated_at": "2026-12-24T12:28:33.889761+00:00",
+  "generated_at": "2026-12-25T11:39:12.695923+00:00",
   "code_version": "0.1.0",
   "source": "data/reference/event_milestones.csv",
   "data": [

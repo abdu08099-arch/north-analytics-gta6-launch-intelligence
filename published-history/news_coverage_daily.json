@@ -2,7 +2,7 @@
   "product": "news_coverage_daily",
   "kind": "derived",
   "description": "Daily news coverage of GTA VI in GDELT: matching articles and share of all monitored articles. Media attention, not audience size.",
-  "generated_at": "2026-12-24T12:28:33.891890+00:00",
+  "generated_at": "2026-12-25T11:39:12.697462+00:00",
   "code_version": "0.1.0",
   "source": "GDELT DOC 2.0 API (mode=timelinevolraw)",
   "unit": "articles; share = matching / monitored",
