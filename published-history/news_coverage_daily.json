@@ -2,7 +2,7 @@
   "product": "news_coverage_daily",
   "kind": "derived",
   "description": "Daily news coverage of GTA VI in GDELT: matching articles and share of all monitored articles. Media attention, not audience size.",
-  "generated_at": "2026-12-25T12:51:40.019043+00:00",
+  "generated_at": "2026-12-26T11:43:44.714659+00:00",
   "code_version": "0.1.0",
   "source": "GDELT DOC 2.0 API (mode=timelinevolraw)",
   "unit": "articles; share = matching / monitored",
@@ -38,8 +38,8 @@
       "points": 2,
       "resolution": "hour",
       "complete": false,
-      "snapshot_artifact_id": "82ef2b49-7dcc-4527-a2a6-1e457d10d155",
-      "snapshot_retrieved_at": "2026-12-25T12:49:02.031978+00:00"
+      "snapshot_artifact_id": "f3d2e022-9a18-476d-a86c-e1b5bbfb29f3",
+      "snapshot_retrieved_at": "2026-12-26T11:42:04.628890+00:00"
     },
     {
       "date": "2026-12-20",
@@ -49,8 +49,8 @@
       "points": 2,
       "resolution": "hour",
       "complete": false,
-      "snapshot_artifact_id": "82ef2b49-7dcc-4527-a2a6-1e457d10d155",
-      "snapshot_retrieved_at": "2026-12-25T12:49:02.031978+00:00"
+      "snapshot_artifact_id": "f3d2e022-9a18-476d-a86c-e1b5bbfb29f3",
+      "snapshot_retrieved_at": "2026-12-26T11:42:04.628890+00:00"
     },
     {
       "date": "2026-12-21",
@@ -60,8 +60,8 @@
       "points": 3,
       "resolution": "hour",
       "complete": false,
-      "snapshot_artifact_id": "82ef2b49-7dcc-4527-a2a6-1e457d10d155",
-      "snapshot_retrieved_at": "2026-12-25T12:49:02.031978+00:00"
+      "snapshot_artifact_id": "f3d2e022-9a18-476d-a86c-e1b5bbfb29f3",
+      "snapshot_retrieved_at": "2026-12-26T11:42:04.628890+00:00"
     },
     {
       "date": "2026-12-22",
@@ -71,8 +71,8 @@
       "points": 4,
       "resolution": "hour",
       "complete": false,
-      "snapshot_artifact_id": "82ef2b49-7dcc-4527-a2a6-1e457d10d155",
-      "snapshot_retrieved_at": "2026-12-25T12:49:02.031978+00:00"
+      "snapshot_artifact_id": "f3d2e022-9a18-476d-a86c-e1b5bbfb29f3",
+      "snapshot_retrieved_at": "2026-12-26T11:42:04.628890+00:00"
     },
     {
       "date": "2026-12-23",
@@ -82,8 +82,8 @@
       "points": 2,
       "resolution": "hour",
       "complete": false,
-      "snapshot_artifact_id": "82ef2b49-7dcc-4527-a2a6-1e457d10d155",
-      "snapshot_retrieved_at": "2026-12-25T12:49:02.031978+00:00"
+      "snapshot_artifact_id": "f3d2e022-9a18-476d-a86c-e1b5bbfb29f3",
+      "snapshot_retrieved_at": "2026-12-26T11:42:04.628890+00:00"
     },
     {
       "date": "2026-12-24",
@@ -93,8 +93,19 @@
       "points": 2,
       "resolution": "hour",
       "complete": false,
-      "snapshot_artifact_id": "82ef2b49-7dcc-4527-a2a6-1e457d10d155",
-      "snapshot_retrieved_at": "2026-12-25T12:49:02.031978+00:00"
+      "snapshot_artifact_id": "f3d2e022-9a18-476d-a86c-e1b5bbfb29f3",
+      "snapshot_retrieved_at": "2026-12-26T11:42:04.628890+00:00"
+    },
+    {
+      "date": "2026-12-25",
+      "matching_articles": 1,
+      "total_monitored": 5539,
+      "coverage_share": 0.00018053800324968405,
+      "points": 2,
+      "resolution": "hour",
+      "complete": false,
+      "snapshot_artifact_id": "f3d2e022-9a18-476d-a86c-e1b5bbfb29f3",
+      "snapshot_retrieved_at": "2026-12-26T11:42:04.628890+00:00"
     }
   ],
   "history_note": "Daily history is retained from successful scheduled runs. Overlapping GDELT days are replaced by the newest snapshot."
