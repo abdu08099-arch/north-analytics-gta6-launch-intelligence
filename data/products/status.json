@@ -2,7 +2,7 @@
   "product": "status",
   "kind": "observed",
   "description": "Source status, freshness and data quality.",
-  "generated_at": "2026-12-29T13:35:26.432389+00:00",
+  "generated_at": "2026-12-30T12:51:57.271751+00:00",
   "code_version": "0.1.0",
   "data": [
     {
@@ -13,10 +13,10 @@
       "notes": "No public API or RSS found; no automated fetching.",
       "last_run": {
         "status": "success",
-        "started_at": "2026-12-29T13:35:25.050290+00:00",
+        "started_at": "2026-12-30T12:51:55.450797+00:00",
         "error": null
       },
-      "last_success_at": "2026-12-29T13:35:25.067488+00:00",
+      "last_success_at": "2026-12-30T12:51:55.470786+00:00",
       "raw_artifacts": 1,
       "processing": {
         "processed": 1
@@ -31,13 +31,13 @@
       "notes": "Rolling ~3-month window; coverage share, not audience. Decision 0003.",
       "last_run": {
         "status": "partial",
-        "started_at": "2026-12-29T13:30:28.004126+00:00",
+        "started_at": "2026-12-30T12:49:59.529096+00:00",
         "error": "GdeltError: gave up after 3 attempts: HTTP 429 (rate limited)"
       },
-      "last_success_at": "2026-12-29T13:35:24.602602+00:00",
-      "raw_artifacts": 3,
+      "last_success_at": "2026-12-30T12:51:54.871061+00:00",
+      "raw_artifacts": 1,
       "processing": {
-        "processed": 3
+        "processed": 1
       },
       "quarantined_records": 0
     },
@@ -49,10 +49,10 @@
       "notes": "Relative interest 0-100, not search counts. Decision 0002.",
       "last_run": {
         "status": "success",
-        "started_at": "2026-12-29T13:35:25.497866+00:00",
+        "started_at": "2026-12-30T12:51:56.041579+00:00",
         "error": null
       },
-      "last_success_at": "2026-12-29T13:35:25.513951+00:00",
+      "last_success_at": "2026-12-30T12:51:56.057144+00:00",
       "raw_artifacts": 0,
       "processing": {},
       "quarantined_records": 0
