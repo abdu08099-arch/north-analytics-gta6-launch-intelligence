@@ -2,7 +2,7 @@
   "product": "search_interest",
   "kind": "observed",
   "description": "Google Trends relative search interest (0-100). Each snapshot is scaled on its own; values from different snapshots are not comparable.",
-  "generated_at": "2026-12-31T13:07:26.157774+00:00",
+  "generated_at": "2027-01-01T13:40:36.562285+00:00",
   "code_version": "0.1.0",
   "source": "Google Trends (trends.google.com), manual CSV export",
   "unit": "relative interest, 0-100 within each snapshot",
